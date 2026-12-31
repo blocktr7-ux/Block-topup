@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FF TopUp BD - দ্রুত ও বিশ্বস্ত ডায়মন্ড টপআপ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Hind Siliguri', sans-serif; }
+        body { background-color: #0f172a; color: #f8fafc; padding-bottom: 50px; }
+        
+        /* Header */
+        header { background: #1e293b; padding: 15px 20px; text-align: center; border-bottom: 2px solid #f59e0b; position: sticky; top: 0; z-index: 100; }
+        header h1 { color: #f59e0b; font-size: 24px; letter-spacing: 1px; }
+        header p { font-size: 12px; color: #cbd5e1; }
+
+        .container { max-width: 600px; margin: 20px auto; padding: 0 15px; }
+
+        /* Card Style */
+        .card { background: #1e293b; border-radius: 12px; padding: 20px; margin-bottom: 20px; border: 1px solid #334155; }
+        .card-title { font-size: 18px; font-weight: 700; margin-bottom: 15px; color: #38bdf8; display: flex; align-items: center; gap: 8px; }
+        .step-num { background: #38bdf8; color: #0f172a; width: 24px; height: 24px; display: inline-flex; justify-content: center; align-items: center; border-radius: 50%; font-size: 14px; }
+
+        /* Inputs */
+        input[type="text"], input[type="number"], select {
+            width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #475569;
+            background: #0f172a; color: #fff; font-size: 16px; outline: none; transition: 0.3s;
+        }
+        input:focus { border-color: #f59e0b; }
+
+        /* Package Grid */
+        .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        .package {
+            background: #0f172a; border: 2px solid #334155; border-radius: 10px; padding: 12px;
+            text-align: center; cursor: pointer; transition: 0.2s;
+        }
+        .package:hover { border-color: #64748b; }
+        .package.active { border-color: #f59e0b; background: rgba(245, 158, 11, 0.1); }
+        .package .diamond { font-size: 16px; font-weight: 700; color: #fff; }
+        .package .price { font-size: 14px; color: #f59e0b; font-weight: 600; margin-top: 4px; }
+
+        /* Payment Box */
+        .pay-info { background: #0f172a; padding: 12px; border-radius: 8px; margin-bottom: 15px; border-left: 4px solid #e11d48; font-size: 14px; line-height: 1.6; }
+        .copy-btn { background: #334155; color: #fff; border: none; padding: 3px 8px; border-radius: 4px; cursor: pointer; font-size: 12px; margin-left: 5px; }
+        
+        .pay-methods { display: flex; gap: 10px; margin-bottom: 15px; }
+        .pay-method {
+            flex: 1; text-align: center; padding: 10px; border-radius: 8px; border: 2px solid #334155;
+            cursor: pointer; font-weight: 600; background: #0f172a;
+        }
+        .pay-method.active.bkash { border-color: #e2136e; color: #e2136e; background: rgba(226, 19, 110, 0.1); }
+        .pay-method.active.nagad { border-color: #f7941d; color: #f7941d; background: rgba(247, 148, 29, 0.1); }
+
+        /* Submit Button */
+        .btn-submit {
+            width: 100%; background: linear-gradient(45deg, #f59e0b, #ea580c); color: #fff;
+            border: none; padding: 14px; border-radius: 8px; font-size: 18px; font-weight: 700;
+            cursor: pointer; transition: 0.3s; box-shadow: 0 4px 15px rgba(234, 88, 12, 0.3);
+        }
+        .btn-submit:hover { opacity: 0.9; transform: translateY(-1px); }
+
+        /* Notice */
+        .notice { text-align: center; font-size: 13px; color: #94a3b8; margin-top: 15px; }
+        .error { color: #ef4444; font-size: 13px; margin-top: 5px; display: none; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🔥 FF TOPUP BD</h1>
+    <p>১০০% বিশ্বস্ত ও দ্রুত ডায়মন্ড ডেলিভারি (সকাল ৯টা - রাত ১২টা)</p>
+</header>
+
+<div class="container">
+    <!-- Step 1: Player UID -->
+    <div class="card">
+        <div class="card-title"><span class="step-num">1</span> প্লেয়ার আইডি (UID) দিন</div>
+        <input type="number" id="uid" placeholder="আপনার Free Fire UID কোড লিখুন (যেমন: 123456789)">
+        <div id="uidError" class="error">সঠিক Player UID দিন!</div>
+    </div>
+
+    <!-- Step 2: Select Package -->
+    <div class="card">
+        <div class="card-title"><span class="step-num">2</span> ডায়মন্ড প্যাকেজ সিলেক্ট করুন</div>
+        <div class="grid" id="packageGrid">
+            <div class="package" onclick="selectPackage(this, '25 Diamonds', 25)">
+                <div class="diamond">💎 25 Diamonds</div>
+                <div class="price">৳ 25</div>
+            </div>
+            <div class="package" onclick="selectPackage(this, '50 Diamonds', 45)">
+                <div class="diamond">💎 50 Diamonds</div>
+                <div class="price">৳ 45</div>
+            </div>
+            <div class="package" onclick="selectPackage(this, '115 Diamonds', 85)">
+                <div class="diamond">💎 115 Diamonds</div>
+                <div class="price">৳ 85</div>
+            </div>
+            <div class="package" onclick="selectPackage(this, '240 Diamonds', 165)">
+                <div class="diamond">💎 240 Diamonds</div>
+                <div class="price">৳ 165</div>
+            </div>
+            <div class="package" onclick="selectPackage(this, '610 Diamonds', 410)">
+                <div class="diamond">💎 610 Diamonds</div>
+                <div class="price">৳ 410</div>
+            </div>
+            <div class="package" onclick="selectPackage(this, 'Weekly Membership', 165)">
+                <div class="diamond">👑 Weekly Mem.</div>
+                <div class="price">৳ 165</div>
+            </div>
+            <div class="package" onclick="selectPackage(this, 'Monthly Membership', 790)">
+                <div class="diamond">👑 Monthly Mem.</div>
+                <div class="price">৳ 790</div>
+            </div>
+            <div class="package" onclick="selectPackage(this, 'Level Up Pass', 160)">
+                <div class="diamond">⚡ Level Up Pass</div>
+                <div class="price">৳ 160</div>
+            </div>
+        </div>
+        <div id="pkgError" class="error">অনুগ্রহ করে একটি প্যাকেজ সিলেক্ট করুন!</div>
+    </div>
+
+    <!-- Step 3: Payment -->
+    <div class="card">
+        <div class="card-title"><span class="step-num">3</span> পেমেন্ট সম্পন্ন করুন</div>
+        
+        <div class="pay-methods">
+            <div class="pay-method bkash active" onclick="selectMethod(this, 'bKash')">bKash (Send Money)</div>
+            <div class="pay-method nagad" onclick="selectMethod(this, 'Nagad')">Nagad (Send Money)</div>
+        </div>
+
+        <div class="pay-info" id="payInfoBox">
+            নিচের <b id="methodName">bKash</b> পার্সোনাল নম্বরে <b id="payAmount">০</b> টাকা <b>Send Money</b> করুন:<br>
+            নম্বর: <b id="adminNumber">01700000000</b> 
+            <button class="copy-btn" onclick="copyNumber()">কপি করুন</button>
+        </div>
+
+        <label style="font-size: 14px; color: #cbd5e1;">যে নম্বর থেকে টাকা পাঠিয়েছেন:</label>
+        <input type="number" id="senderNumber" placeholder="01XXXXXXXXX" style="margin-bottom: 12px; margin-top: 5px;">
+
+        <label style="font-size: 14px; color: #cbd5e1;">ট্রানজেকশন আইডি (TrxID):</label>
+        <input type="text" id="trxId" placeholder="যেমন: 9H7A2B1C3D" style="margin-top: 5px;">
+        <div id="payError" class="error">পেমেন্টের নম্বর ও TrxID সঠিকভাবে দিন!</div>
+    </div>
+
+    <button class="btn-submit" onclick="submitOrder()">অর্ডার কনফার্ম করুন ✅</button>
+    <p class="notice">অর্ডার কনফার্ম করলে আপনাকে আমাদের অফিসিয়াল WhatsApp-এ নিয়ে যাওয়া হবে।</p>
+</div>
+
+<script>
+    // ====== সেটিংস (এখানে আপনার তথ্য বসান) ======
+    const MY_WHATSAPP_NUMBER = "8801764329238"; // 88 সহ আপনার WhatsApp নম্বর দিন
+    const BKASH_NUMBER = "01773903222";
+    const NAGAD_NUMBER = "01990196863";
+    // ============================================
+
+    let selectedPkgName = "";
+    let selectedPkgPrice = 0;
+    let selectedMethod = "bKash";
+
+    function selectPackage(el, name, price) {
+        document.querySelectorAll('.package').forEach(p => p.classList.remove('active'));
+        el.classList.add('active');
+        selectedPkgName = name;
+        selectedPkgPrice = price;
+        document.getElementById('payAmount').innerText = price;
+        document.getElementById('pkgError').style.display = 'none';
+    }
+
+    function selectMethod(el, method) {
+        document.querySelectorAll('.pay-method').forEach(m => m.classList.remove('active'));
+        el.classList.add('active');
+        selectedMethod = method;
+        document.getElementById('methodName').innerText = method;
+        document.getElementById('adminNumber').innerText = (method === 'bKash') ? BKASH_NUMBER : NAGAD_NUMBER;
+    }
+
+    function copyNumber() {
+        const num = document.getElementById('adminNumber').innerText;
+        navigator.clipboard.writeText(num);
+        alert("নম্বর কপি হয়েছে: " + num);
+    }
+
+    function submitOrder() {
+        const uid = document.getElementById('uid').value.trim();
+        const senderNum = document.getElementById('senderNumber').value.trim();
+        const trxId = document.getElementById('trxId').value.trim();
+
+        let isValid = true;
+
+        if (uid.length < 5) {
+            document.getElementById('uidError').style.display = 'block';
+            isValid = false;
+        } else {
+            document.getElementById('uidError').style.display = 'none';
+        }
+
+        if (!selectedPkgName) {
+            document.getElementById('pkgError').style.display = 'block';
+            isValid = false;
+        }
+
+        if (senderNum.length < 11 || trxId.length < 4) {
+            document.getElementById('payError').style.display = 'block';
+            isValid = false;
+        } else {
+            document.getElementById('payError').style.display = 'none';
+        }
+
+        if (!isValid) return;
+
+        // WhatsApp মেসেজ ফরম্যাট
+        const message = `*নতুন ফ্রি ফায়ার টপআপ অর্ডার!*%0A` +
+                        `━━━━━━━━━━━━━━━%0A` +
+                        `🎮 *UID:* ${uid}%0A` +
+                        `💎 *প্যাকেজ:* ${selectedPkgName}%0A` +
+                        `💰 *মূল্য:* ৳${selectedPkgPrice}%0A` +
+                        `💳 *মেথড:* ${selectedMethod}%0A` +
+                        `📱 *সেন্ডার নম্বর:* ${senderNum}%0A` +
+                        `🧾 *TrxID:* ${trxId}%0A` +
+                        `━━━━━━━━━━━━━━━%0A` +
+                        `দয়া করে দ্রুত ডায়মন্ড ডেলিভারি দিন।`;
+
+        const whatsappUrl = `https://wa.me/${MY_WHATSAPP_NUMBER}?text=${message}`;
+        window.open(whatsappUrl, '_blank');
+    }
+</script>
+
+</body>
+</html>
